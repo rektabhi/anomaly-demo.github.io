@@ -143,9 +143,6 @@
             <div id="tc_chart" class="chart"></div>
         </div>
 
-        <div class="card">
-            <div id="rps_chart" class="chart"></div>
-        </div>
     </div>
 
     <script>
@@ -219,11 +216,6 @@
             layoutConfig('Transaction Count', 'Day 5: Massive Outlier | Day 10: Contextual Drop | Day 12: Subtle Drift')
         );
 
-        Plotly.newPlot('rps_chart', 
-            createTraces(data.rps, data.rps_bands, initialSens), 
-            layoutConfig('Requests Per Second', 'Day 5: Massive Outlier | Day 10: Contextual Drop | Day 12: Subtle Drift')
-        );
-
         document.getElementById('sensSlider').addEventListener('input', function(e) {
             const sens = parseFloat(e.target.value).toFixed(2);
             document.getElementById('sensValue').innerText = sens;
@@ -249,7 +241,6 @@
             };
 
             updateChart('tc_chart', data.tc, data.tc_bands);
-            updateChart('rps_chart', data.rps, data.rps_bands);
         });
     </script>
 </body>
